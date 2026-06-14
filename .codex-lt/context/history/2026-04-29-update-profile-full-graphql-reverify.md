@@ -1,0 +1,28 @@
+# updateProfileFull GraphQL Re-Verification
+
+- Time: 2026-04-29 00:11:34 +0700
+- Trigger: User asked to check root field `UpdateProfileFull` again and update if needed.
+- Change type: context / verification
+- Files touched:
+  - `.codex-lt/context/shared/agent_activity_status.md`
+  - `.codex-lt/context/history/2026-04-29-update-profile-full-graphql-reverify.md`
+- Summary:
+  - Re-verified `updateProfileFull` on both `dev` and `sit`.
+  - Confirmed the live contract still matches the current repo implementation:
+    - mutation `updateProfileFull(input: UpdateProfileFullInput!)`
+    - return union `ProfileFullResponse`
+    - possible types `ProfileFullOutput | ErrorResponse`
+    - success payload `ProfileFullOutput.data -> ProfileFullResult`
+    - result fields `profileResult` and `enrichmentResults`
+  - Confirmed the local GraphQL document already uses `__typename` and inline fragments for `ProfileFullOutput` and `ErrorResponse`.
+- Reason:
+  - This root field has already changed once; the user asked for a fresh schema check instead of assuming the previous migration is still valid.
+- Expected effect:
+  - Future profile work can continue using the current `updateProfileFull` document without another contract patch until backend schema changes again.
+- Verification:
+  - Live introspection on:
+    - `https://swagger.dev.bau.aggregatoricapaci.com/dp-aggregate`
+    - `https://swagger.sit.bau.aggregatoricapaci.com/dp-aggregate`
+  - Local spot-check of:
+    - `lib/data/graphql_documents/profile_document.dart`
+    - `lib/data/datasources/profile/profile_remote_datasource.dart`

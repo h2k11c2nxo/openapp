@@ -1,0 +1,23 @@
+# My Profile Empty Activity Preservation Fix
+
+- Time: 2026-05-06 09:49:00 +0700
+- Task: ensure `my_profile` still shows activity fields even when an activity has no business enrichment after saving from `edit_profile`.
+- Root cause:
+  - `my_profile` tabs are sourced from backend profile tags
+  - `edit_profile` save flow was constructing `updateProfileFull.activityTags` only from existing businesses
+  - activity fields with no business enrichment were being dropped from the save payload, so they could disappear from `my_profile` after refresh
+- Change:
+  - updated `lib/presentation/ui/profile/edit_profile/edit_profile_state.dart`
+    - added `selectedActivityTags` as the save-source-of-truth for chosen activity fields
+  - updated `lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart`
+    - initialize and refresh `selectedActivityTags`
+    - build `activityTags` for `updateProfileFull` from `selectedActivityTags + resolvedBusinesses`
+    - exclude removed-tag requests for activity fields that are still selected, even if their business enrichment was deleted
+  - updated `lib/presentation/ui/profile/edit_profile/business/helpers/edit_profile_business_request_mapper.dart`
+    - added `activityTagsFromActivitiesAndBusinesses(...)`
+    - map selected activity fields to `activityTags`, allowing tags with `enrichment: null`
+- Verification:
+  - `fvm dart run build_runner build -d --build-filter="lib/presentation/ui/profile/edit_profile/edit_profile_cubit.freezed.dart"`
+  - `fvm flutter analyze lib/presentation/ui/profile/edit_profile/edit_profile_state.dart lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart lib/presentation/ui/profile/edit_profile/business/helpers/edit_profile_business_request_mapper.dart lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.dart lib/presentation/ui/profile/my_profile/my_profile_cubit.dart lib/presentation/ui/profile/my_profile/my_profile_page.dart lib/domain/entities/request/profile/update_profile_full_request_entity.dart lib/data/models/request/profile/update_profile_full_request.dart`
+  - result: `No issues found!`
+- Confidence: high

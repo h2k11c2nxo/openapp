@@ -1,0 +1,23 @@
+# updateProfileFull GraphQL Contract Fix
+
+- Time: 2026-04-29 00:06:18 +0700
+- Trigger: User asked to check root field `updateProfileFull` and update the project to match the live schema.
+- Change type: implementation / context
+- Files touched:
+  - `.codex-lt/context/shared/agent_activity_status.md`
+  - `.codex-lt/context/history/2026-04-29-update-profile-full-graphql-contract.md`
+  - `lib/data/graphql_documents/profile_document.dart`
+- Summary:
+  - Verified on both `dev` and `sit` that `updateProfileFull` now returns union `ProfileFullResponse`.
+  - Confirmed `ProfileFullResponse` resolves to `ProfileFullOutput | ErrorResponse`.
+  - Updated the GraphQL document to query the success payload through `... on ProfileFullOutput` and the failure payload through `... on ErrorResponse`, with `__typename` included for runtime error handling.
+- Reason:
+  - The previous document queried `success/code/message/data` directly on the union root, which is no longer schema-valid and would fail validation.
+- Expected effect:
+  - `updateProfileFull` now matches the current live contract and allows the shared GraphQL handler to detect `ErrorResponse` correctly.
+- Verification:
+  - Live introspection on:
+    - `https://swagger.dev.bau.aggregatoricapaci.com/dp-aggregate`
+    - `https://swagger.sit.bau.aggregatoricapaci.com/dp-aggregate`
+  - Validation mutation against `dev` no longer returns `GRAPHQL_VALIDATION_FAILED`; it reaches runtime and returns only resolver-side `INTERNAL_SERVER_ERROR` for the synthetic test input.
+  - `fvm flutter analyze lib/data/graphql_documents/profile_document.dart lib/data/datasources/profile/profile_remote_datasource.dart lib/domain/usecases/profile/update_profile_full_use_case.dart lib/data/models/request/profile/update_profile_full_request.dart lib/domain/entities/request/profile/update_profile_full_request_entity.dart` passed with no issues.

@@ -1,0 +1,23 @@
+# Edit Profile Operating Time Validation
+
+- Time: 2026-05-04 16:49:11 +0700
+- Trigger: User asked to prevent choosing an end time earlier than the start time in the `edit_profile` business editor.
+- Change type: implementation / context
+- Files touched:
+  - `.codex-lt/context/shared/agent_activity_status.md`
+  - `.codex-lt/context/history/2026-05-04-edit-profile-operating-time-validation.md`
+  - `lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_state.dart`
+  - `lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_page.dart`
+  - `lib/presentation/ui/profile/edit_profile/business/widgets/edit_profile_business_time_picker_sheet.dart`
+- Summary:
+  - Added a state-derived invariant to treat any selected operating day with `closeTime < openTime` as a time validation error.
+  - Surfaced the current-day invalid range back into the operating-time UI so the user sees the existing error state instead of only a disabled next/save path.
+  - Updated the custom time picker sheet to clamp wheel selection into the allowed range derived from `minTime` / `maxTime`, so invalid hours cannot remain selected.
+- Reason:
+  - The previous flow only checked `minTime` / `maxTime` on picker confirmation, which still let the wheel sit on an invalid value and left the editor state without a durable schedule-range invariant.
+- Expected effect:
+  - In `edit_profile`, users can no longer keep a closing time earlier than the opening time while editing operating hours.
+  - If existing schedule data is already invalid, the current operating-time section now reflects that error and blocks progression until corrected.
+- Verification:
+  - `dart format lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_state.dart lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_page.dart lib/presentation/ui/profile/edit_profile/business/widgets/edit_profile_business_time_picker_sheet.dart` completed successfully.
+  - `fvm flutter analyze lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_state.dart lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_page.dart lib/presentation/ui/profile/edit_profile/business/widgets/edit_profile_business_time_picker_sheet.dart` passed with no issues.

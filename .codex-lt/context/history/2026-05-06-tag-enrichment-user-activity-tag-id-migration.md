@@ -1,0 +1,31 @@
+# 2026-05-06 Tag Enrichment User Activity Tag Id Migration
+
+- Time: 2026-05-06 12:52:00 +0700
+- Trigger: User asked to drop `tagId` from `TagEnrichmentEntity` and use `userActivityTagId` instead.
+- Change type: patch
+- Files touched:
+  - `.codex-lt/context/shared/agent_activity_status.md`
+  - `lib/domain/entities/response/profile/tag_enrichment_entity.dart`
+  - `lib/data/models/response/profile/tag_enrichment_response.dart`
+  - `lib/presentation/ui/profile/my_profile/my_profile_cubit.dart`
+  - `lib/presentation/ui/profile/my_profile/my_profile_page.dart`
+  - `lib/presentation/ui/profile/profile_garage/profile_garage_cubit.dart`
+  - `lib/presentation/ui/profile/profile_garage/profile_garage_page.dart`
+  - `lib/presentation/ui/profile/edit_profile/edit_profile_state.dart`
+  - `lib/presentation/ui/profile/edit_profile/edit_profile_page.dart`
+  - `lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart`
+  - `lib/presentation/ui/profile/edit_profile/business/helpers/edit_profile_business_request_mapper.dart`
+  - `lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.dart`
+- Summary:
+  - Removed `tagId` from `TagEnrichmentEntity`.
+  - Switched profile/edit-profile/my-profile consumers to use `userActivityTagId` as the business identity and navigation/update source.
+  - Kept request/state level `tagId` where GraphQL rootfields still require `tagId: Int!`.
+  - Mapped `userActivityTagId` back into request payload fields such as `UpdateEnrichmentInput.tagId`.
+- Reason:
+  - The live `Enrichment` contract already exposes `userActivityTagId`, and keeping a second app-layer `tagId` inside the same entity created duplicate identity semantics.
+- Expected effect:
+  - `TagEnrichmentEntity` now has a single activity-tag identity source.
+  - `my_profile`, `edit_profile`, and `profile_garage` stay consistent when opening details, editing, deleting, and saving businesses.
+- Verify:
+  - `dart format lib/domain/entities/response/profile/tag_enrichment_entity.dart lib/data/models/response/profile/tag_enrichment_response.dart lib/presentation/ui/profile/my_profile/my_profile_cubit.dart lib/presentation/ui/profile/my_profile/my_profile_page.dart lib/presentation/ui/profile/profile_garage/profile_garage_cubit.dart lib/presentation/ui/profile/profile_garage/profile_garage_page.dart lib/presentation/ui/profile/edit_profile/edit_profile_state.dart lib/presentation/ui/profile/edit_profile/edit_profile_page.dart lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart lib/presentation/ui/profile/edit_profile/business/helpers/edit_profile_business_request_mapper.dart lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.dart`
+  - `fvm flutter analyze lib/domain/entities/response/profile/tag_enrichment_entity.dart lib/data/models/response/profile/tag_enrichment_response.dart lib/presentation/ui/profile/my_profile/my_profile_cubit.dart lib/presentation/ui/profile/my_profile/my_profile_page.dart lib/presentation/ui/profile/profile_garage/profile_garage_cubit.dart lib/presentation/ui/profile/profile_garage/profile_garage_page.dart lib/presentation/ui/profile/edit_profile/edit_profile_state.dart lib/presentation/ui/profile/edit_profile/edit_profile_page.dart lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart lib/presentation/ui/profile/edit_profile/business/helpers/edit_profile_business_request_mapper.dart lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.dart`

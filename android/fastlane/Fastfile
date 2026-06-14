@@ -1,0 +1,63 @@
+default_platform(:android)
+
+platform :android do
+  desc "Build & upload Android app to Firebase: Driver+ app dev environment"
+  lane :dev do
+    Dir.chdir "../.." do
+          sh("fvm", "flutter", "build", "apk", "--flavor", "dev", "-t", "lib/main_dev.dart", "--release")
+        end
+
+        copy_artifacts(
+          artifacts: ['../build/app/outputs/flutter-apk/app-dev-release.apk'],
+          target_path: '../build/app'
+        )
+
+        firebase_app_distribution(
+          app: "1:328614485432:android:db9cd101ac3bc60a4a834d",
+          groups: "Tester",
+          release_notes: "Dev environment",
+          apk_path: "../build/app/app-dev-release.apk",
+          firebase_cli_token: ENV.fetch("FIREBASE_CLI_TOKEN"),
+        )
+  end
+
+  desc "Build & upload Android app to Firebase: Driver+ app sit environment"
+    lane :sit do
+      Dir.chdir "../.." do
+            sh("fvm", "flutter", "build", "apk", "--flavor", "sit", "-t", "lib/main_sit.dart", "--release")
+          end
+
+          copy_artifacts(
+            artifacts: ['../build/app/outputs/flutter-apk/app-sit-release.apk'],
+            target_path: '../build/app'
+          )
+
+          firebase_app_distribution(
+            app: "1:328614485432:android:75f4df52837f647c4a834d",
+            groups: "Tester",
+            release_notes: "Sit environment",
+            apk_path: "../build/app/app-sit-release.apk",
+            firebase_cli_token: ENV.fetch("FIREBASE_CLI_TOKEN"),
+          )
+    end
+
+    desc "Build & upload Android app to Firebase:  Driver+ app uat environment"
+               lane :uat do
+                 Dir.chdir "../.." do
+                       sh("fvm", "flutter", "build", "apk", "--flavor", "uat", "-t", "lib/main_uat.dart", "--release")
+                     end
+
+                     copy_artifacts(
+                       artifacts: ['../build/app/outputs/flutter-apk/app-uat-release.apk'],
+                       target_path: '../build/app'
+                     )
+
+                     firebase_app_distribution(
+                       app: "1:328614485432:android:8473cba380c307e14a834d",
+                       groups: "Tester, BO",
+                       release_notes: "Uat environment",
+                       apk_path: "../build/app/app-uat-release.apk",
+                       firebase_cli_token: ENV.fetch("FIREBASE_CLI_TOKEN"),
+                     )
+        end
+end

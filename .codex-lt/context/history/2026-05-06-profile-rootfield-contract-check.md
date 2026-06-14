@@ -1,0 +1,31 @@
+# Profile RootField Contract Check
+
+- Time: 2026-05-06 09:00:00 +0700
+- Task: verify the live GraphQL contracts for `updateProfileFull`, `getTagEnrichment`, and `getEnrichments`, then update the project only where the schema changed.
+- Evidence:
+  - introspection against both `dev` and `sit` confirms:
+    - `updateProfileFull(input: UpdateProfileFullInput!)` remains a mutation returning union `ProfileFullResponse`
+    - `ProfileFullResponse` possible types remain `ProfileFullOutput` and `ErrorResponse`
+    - `ProfileFullOutput.data` is now scalar `JSON`, not an object with `profileResult` and `enrichmentResults`
+    - `getTagEnrichment(userId: String!, tagId: Int!)` returns object `EnrichmentResponse`, not a union
+    - `EnrichmentResponse.data` is object `Enrichment`
+    - `getEnrichments(input: GetEnrichmentsInput!)` still returns union `GetEnrichmentsResponse`
+    - `GetEnrichmentsOutput.data` is still `EnrichmentListData { content, pageInfo }`
+  - runtime validation on both `dev` and `sit`:
+    - current `getTagEnrichment` query shape is accepted and returns `MISSING_TOKEN` instead of `GRAPHQL_VALIDATION_FAILED`
+    - current `getEnrichments` query shape is accepted and returns `MISSING_TOKEN` instead of `GRAPHQL_VALIDATION_FAILED`
+    - patched `updateProfileFull` query with scalar `data` is accepted and returns `MISSING_TOKEN`; the old query failed validation because it selected subfields on `JSON`
+- Code impact:
+  - updated `lib/data/graphql_documents/profile_document.dart`
+    - `updateProfileFull` now queries scalar `data` instead of selecting `profileResult` / `enrichmentResults`
+  - updated `lib/data/datasources/profile/profile_remote_datasource.dart`
+    - `getTagEnrichment` now parses `BaseDataResponse<TagEnrichmentResponse>` instead of `BaseDataResponse<List<TagEnrichmentResponse>>`
+  - no change needed for:
+    - `getEnrichments`
+    - `lib/data/graphql_root_keys/graphql_root_keys.dart`
+    - request/repository/usecase contracts
+- Verification:
+  - `dart format lib/data/graphql_documents/profile_document.dart lib/data/datasources/profile/profile_remote_datasource.dart`
+  - `fvm flutter analyze lib/data/graphql_documents/profile_document.dart lib/data/datasources/profile/profile_remote_datasource.dart lib/domain/usecases/profile/get_tag_enrichment_use_case.dart lib/domain/usecases/profile/get_enrichments_use_case.dart lib/domain/usecases/profile/update_profile_full_use_case.dart lib/data/repositories/profile/profile_repository_impl.dart`
+  - result: `No issues found!`
+- Confidence: high

@@ -1,0 +1,21 @@
+# Edit Profile Activity Tags Full Payload Fix
+
+- Time: 2026-05-06 10:05:00 +0700
+- Task: make `edit_profile` send both existing and changed `activityTags` when updating through the business editor flow.
+- Root cause:
+  - `submitStandaloneChanges()` in `edit_profile_business_editor_cubit.dart` was calling `updateProfileFull` with only the currently edited `activityTag`
+  - if backend treats `activityTags` as a replace-style payload, that can drop pre-existing activity tags/businesses not included in the request
+- Change:
+  - updated `lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.dart`
+  - before calling `updateProfileFull`, the editor now:
+    - fetches all current profile tags
+    - maps current activity tabs from those tags
+    - fetches current enrichments for active tags
+    - merges the edited business into that current snapshot
+    - rebuilds the full `activityTags` list from `mergedActivityTabs + mergedBusinesses`
+  - then sends the full `activityTags` payload instead of a single edited item
+- Verification:
+  - `dart format lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.dart`
+  - `fvm flutter analyze lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.dart lib/presentation/ui/profile/edit_profile/business/helpers/edit_profile_business_request_mapper.dart lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart lib/domain/entities/request/profile/update_profile_full_request_entity.dart lib/data/models/request/profile/update_profile_full_request.dart`
+  - result: `No issues found!`
+- Confidence: high

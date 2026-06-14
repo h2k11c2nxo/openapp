@@ -1,0 +1,123 @@
+default_platform(:ios)
+
+platform :ios do
+  desc "Build & upload iOS app to Firebase: Driver+ app dev environment"
+  lane :dev do
+    Dir.chdir("../..") do
+      sh(
+        "fvm",
+        "flutter",
+        "build",
+        "ios",
+        "--flavor",
+        "dev",
+        "-t",
+        "lib/main_dev.dart"
+      )
+    end
+
+    build_app(
+      workspace: "Runner.xcworkspace",
+      scheme: "dev",
+      configuration: "Release-dev",
+      export_options: {
+        provisioningProfiles: {
+          "com.mfunctions.driver.dev" => "Driver Plus Dev"
+        },
+        method: "development"
+      },
+      silent: true,
+      clean: true,
+      output_directory: "./build/ios/iphoneos",
+      output_name: "driverplus_dev.ipa"
+    )
+
+    firebase_app_distribution(
+      app: "1:328614485432:ios:a45ecd59d18a7c974a834d",
+      groups: "Tester",
+      release_notes: "Dev environment",
+      ipa_path: "./build/ios/iphoneos/driverplus_dev.ipa",
+      firebase_cli_token: ENV.fetch("FIREBASE_CLI_TOKEN")
+    )
+  end
+
+  desc "Build & upload iOS app to Firebase: Driver+ app sit environment"
+  lane :sit do
+    Dir.chdir("../..") do
+      sh(
+        "fvm",
+        "flutter",
+        "build",
+        "ios",
+        "--flavor",
+        "sit",
+        "-t",
+        "lib/main_sit.dart"
+      )
+    end
+
+    build_app(
+      workspace: "Runner.xcworkspace",
+      scheme: "sit",
+      configuration: "Release-sit",
+      export_options: {
+        provisioningProfiles: {
+          "com.mfunctions.driver.sit" => "DriverPlus Sit"
+        },
+        method: "development"
+      },
+      silent: true,
+      clean: true,
+      output_directory: "./build/ios/iphoneos",
+      output_name: "driverplus_sit.ipa"
+    )
+
+    firebase_app_distribution(
+      app: "1:328614485432:ios:d1a7450a534f422c4a834d",
+      groups: "Tester",
+      release_notes: "Sit environment",
+      ipa_path: "./build/ios/iphoneos/driverplus_sit.ipa",
+      firebase_cli_token: ENV.fetch("FIREBASE_CLI_TOKEN")
+    )
+  end
+
+  desc "Build & upload iOS app to Firebase: Driver+ app uat environment"
+  lane :uat do
+    Dir.chdir("../..") do
+      sh(
+        "fvm",
+        "flutter",
+        "build",
+        "ios",
+        "--flavor",
+        "uat",
+        "-t",
+        "lib/main_uat.dart"
+      )
+    end
+
+    build_app(
+      workspace: "Runner.xcworkspace",
+      scheme: "uat",
+      configuration: "Release-uat",
+      export_options: {
+        provisioningProfiles: {
+          "com.mfunctions.driver.uat" => "Driver Plus Uat"
+        },
+        method: "ad-hoc"
+      },
+      silent: true,
+      clean: true,
+      output_directory: "./build/ios/iphoneos",
+      output_name: "driverplus_uat.ipa"
+    )
+
+    firebase_app_distribution(
+      app: "1:328614485432:ios:c4855aad168695a84a834d",
+      groups: "Tester, BO",
+      release_notes: "Uat environment",
+      ipa_path: "./build/ios/iphoneos/driverplus_uat.ipa",
+      firebase_cli_token: ENV.fetch("FIREBASE_CLI_TOKEN")
+    )
+  end
+end

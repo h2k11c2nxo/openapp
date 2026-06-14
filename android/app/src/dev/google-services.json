@@ -1,0 +1,257 @@
+{
+  "project_info": {
+    "project_number": "328614485432",
+    "project_id": "ac-non-prod",
+    "storage_bucket": "ac-non-prod.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328614485432:android:5b246c5bf1d5488d4a834d",
+        "android_client_info": {
+          "package_name": "com.cardoctor.express.squad.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4rYc9j9TXsh_SgkEghRUXTloTXQ14jnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328614485432:android:c79a851d09b5d2804a834d",
+        "android_client_info": {
+          "package_name": "com.cardoctor.express.squad.sit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4rYc9j9TXsh_SgkEghRUXTloTXQ14jnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328614485432:android:f050de56aa13c6394a834d",
+        "android_client_info": {
+          "package_name": "com.cardoctor.express.squad.uat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4rYc9j9TXsh_SgkEghRUXTloTXQ14jnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328614485432:android:2d907d6075828fd54a834d",
+        "android_client_info": {
+          "package_name": "com.cardoctor.garage.squad.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4rYc9j9TXsh_SgkEghRUXTloTXQ14jnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328614485432:android:ce2b473769de44114a834d",
+        "android_client_info": {
+          "package_name": "com.cardoctor.garage.squad.sit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4rYc9j9TXsh_SgkEghRUXTloTXQ14jnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328614485432:android:596378c1c7cb35f54a834d",
+        "android_client_info": {
+          "package_name": "com.cardoctor.garage.squad.stag"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4rYc9j9TXsh_SgkEghRUXTloTXQ14jnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328614485432:android:68b0a04913d832ff4a834d",
+        "android_client_info": {
+          "package_name": "com.cardoctor.garage.squad.uat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4rYc9j9TXsh_SgkEghRUXTloTXQ14jnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328614485432:android:8069dac003a86ebc4a834d",
+        "android_client_info": {
+          "package_name": "com.cardoctor.vendor.squad.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4rYc9j9TXsh_SgkEghRUXTloTXQ14jnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328614485432:android:fa309cbb2db8ca004a834d",
+        "android_client_info": {
+          "package_name": "com.cardoctor.vendor.squad.sit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4rYc9j9TXsh_SgkEghRUXTloTXQ14jnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328614485432:android:601100a933a1fea44a834d",
+        "android_client_info": {
+          "package_name": "com.cardoctor.vendor.squad.uat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4rYc9j9TXsh_SgkEghRUXTloTXQ14jnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328614485432:android:db9cd101ac3bc60a4a834d",
+        "android_client_info": {
+          "package_name": "com.mfunctions.driver.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4rYc9j9TXsh_SgkEghRUXTloTXQ14jnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328614485432:android:75f4df52837f647c4a834d",
+        "android_client_info": {
+          "package_name": "com.mfunctions.driver.sit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4rYc9j9TXsh_SgkEghRUXTloTXQ14jnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:328614485432:android:8473cba380c307e14a834d",
+        "android_client_info": {
+          "package_name": "com.mfunctions.driver.uat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA4rYc9j9TXsh_SgkEghRUXTloTXQ14jnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

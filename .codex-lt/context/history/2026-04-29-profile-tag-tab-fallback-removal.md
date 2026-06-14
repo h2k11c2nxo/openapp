@@ -1,0 +1,21 @@
+# Profile Tag Tab Fallback Removal
+
+- Time: 2026-04-29 01:00:41 +0700
+- Trigger: User asked to remove the old logic that built tabs from the activity master list.
+- Change type: implementation / context
+- Files touched:
+  - `.codex-lt/context/shared/agent_activity_status.md`
+  - `.codex-lt/context/history/2026-04-29-profile-tag-tab-fallback-removal.md`
+  - `lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart`
+  - `lib/presentation/ui/profile/my_profile/my_profile_cubit.dart`
+  - `lib/presentation/ui/profile/my_profile/my_profile_page.dart`
+- Summary:
+  - Removed the fallback that used the taxonomy activity master list to backfill tab `id/code/name` when building profile activity tabs.
+  - Both `edit_profile` and `my_profile` now derive tabs directly from active `getProfileTags` payload only.
+  - Kept the taxonomy activity master only for editor/business-option flows, not for tab source-of-truth.
+- Reason:
+  - The user explicitly wanted tabs to stop inheriting data from the older activity-list logic and stay tied to `getProfileTags`.
+- Expected effect:
+  - Profile activity tabs now reflect only what backend `getProfileTags` returns, without hidden fallback from local taxonomy master data.
+- Verification:
+  - `fvm flutter analyze lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart lib/presentation/ui/profile/edit_profile/edit_profile_page.dart lib/presentation/ui/profile/edit_profile/edit_profile_state.dart lib/presentation/ui/profile/my_profile/my_profile_cubit.dart lib/presentation/ui/profile/my_profile/my_profile_page.dart lib/presentation/ui/profile/my_profile/my_profile_state.dart` passed with no issues.

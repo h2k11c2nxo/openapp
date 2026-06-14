@@ -1,0 +1,29 @@
+# Edit Profile Business Empty State Alignment
+
+- Time: 2026-05-04 17:41:08 +0700
+- Trigger: User asked to change the `edit_profile` activity/business tab so it shows `Thêm lĩnh vực hoạt động` only when there are no activity fields, and shows `Chưa có doanh nghiệp` when activity fields exist but there are no businesses.
+- Change type: implementation / context
+- Files touched:
+  - `.codex-lt/context/shared/agent_activity_status.md`
+  - `.codex-lt/context/history/2026-05-04-edit-profile-business-empty-state-alignment.md`
+  - `lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart`
+  - `lib/presentation/ui/profile/edit_profile/edit_profile_page.dart`
+  - `lib/presentation/ui/profile/edit_profile/widgets/sections/edit_profile_business_tab_section.dart`
+  - `lib/presentation/ui/profile/edit_profile/widgets/edit_profile_business_tab_widget.dart`
+  - `lib/injection_container.config.dart`
+- Summary:
+  - Added `addActivities(...)` to `EditProfileCubit` using `addBulkTag`, then refreshed only `activityTabs` and business data for the business section without resetting other unsaved profile edits.
+  - Switched the business-tab selector in `edit_profile` to use `state.filteredBusinesses` directly.
+  - Added a separate `hasActivityFields` branch in the business tab widget:
+    - no activity tags -> `MyProfileEmptyGarageWidget.noActivityField`
+    - has activity tags but no businesses -> `MyProfileEmptyGarageWidget.noEnterprise`
+  - Wired the `Thêm lĩnh vực hoạt động` CTA in `edit_profile` to open `MyProfileActivitySelectionRoute`, then submit the selected taxonomy codes back through `EditProfileCubit`.
+- Reason:
+  - The previous `edit_profile` business tab treated every empty state as `no enterprise` and only exposed `add business`, which did not match the intended activity-first flow.
+- Expected effect:
+  - In `edit_profile`, users now see the correct empty state depending on whether activity tags exist.
+  - When no activity tags exist, tapping the CTA opens the activity selection screen and updates the business section after selection.
+- Verification:
+  - `fvm dart run build_runner build -d --build-filter="lib/injection_container.config.dart"` completed successfully.
+  - `dart format` completed for the edited Dart files.
+  - `fvm flutter analyze lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart lib/presentation/ui/profile/edit_profile/edit_profile_page.dart lib/presentation/ui/profile/edit_profile/widgets/sections/edit_profile_business_tab_section.dart lib/presentation/ui/profile/edit_profile/widgets/edit_profile_business_tab_widget.dart lib/presentation/ui/profile/my_profile/widgets/my_profile_empty_garage_widget.dart lib/injection_container.config.dart` passed with no issues.

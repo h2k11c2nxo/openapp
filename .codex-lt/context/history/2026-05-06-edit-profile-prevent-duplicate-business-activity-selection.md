@@ -1,0 +1,24 @@
+# Edit Profile Prevent Duplicate Business Activity Selection
+
+- Time: 2026-05-06 11:02:00 +0700
+- Task: block adding a new business in `edit_profile` when the selected activity already has a business.
+- Root cause:
+  - the add-business flow allowed the user to pick an `activityCode` that already existed in the current `edit_profile` business list
+  - there was no validation in the business editor for duplicate activity selection, and the parent page also did not guard the prefilled tab-based add flow
+- Change:
+  - updated `lib/presentation/ui/profile/edit_profile/edit_profile_page.dart`
+  - when tapping `Thêm doanh nghiệp` from a specific tab that already has a business, the page now shows an error toast and does not open the editor
+  - updated `lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_page.dart`
+  - updated `lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.dart`
+  - updated `lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_state.dart`
+  - the business editor now receives `occupiedActivityCodes`
+  - state derives `hasDuplicateActivityFieldError`
+  - the activity field shows a localized duplicate error and submit is blocked until the user picks another activity
+  - updated localization keys in `assets/localizations/vi.json` and `assets/localizations/en.json`
+- Verification:
+  - `fvm dart run easy_localization:generate -S assets/localizations -f keys -o locale_keys.gen.dart -O lib/generated`
+  - `fvm dart run build_runner build -d --build-filter="lib/config/navigation/app_navigation.gr.dart" --build-filter="lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.freezed.dart"`
+  - `dart format lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_state.dart lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.dart lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_page.dart lib/presentation/ui/profile/edit_profile/business/widgets/sections/edit_profile_business_editor_general_step_section.dart lib/presentation/ui/profile/edit_profile/edit_profile_page.dart`
+  - `fvm flutter analyze lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_state.dart lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.dart lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_page.dart lib/presentation/ui/profile/edit_profile/business/widgets/sections/edit_profile_business_editor_general_step_section.dart lib/presentation/ui/profile/edit_profile/edit_profile_page.dart lib/config/navigation/app_navigation.gr.dart lib/generated/locale_keys.gen.dart`
+  - result: `No issues found!`
+- Confidence: high

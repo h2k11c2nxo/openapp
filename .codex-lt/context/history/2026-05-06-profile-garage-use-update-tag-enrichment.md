@@ -1,0 +1,35 @@
+# Profile Garage Use Update Tag Enrichment
+
+- Time: 2026-05-06 12:02:00 +0700
+- Task: make `EditProfileBusinessEditor` use `updateTagEnrichment` instead of `updateProfileFull` when opened from `profile_garage`.
+- Verified live contract:
+  - `updateTagEnrichment(userId: String!, tagId: Int!, input: UpdateEnrichmentInput!)`
+  - return type: `EnrichmentResponse`
+  - `data` type: `Enrichment`
+  - live validation on `dev` returned `MISSING_TOKEN`, not `GRAPHQL_VALIDATION_FAILED`
+- Change:
+  - added GraphQL root/document/data/domain flow for `updateTagEnrichment`
+  - new files:
+    - `lib/domain/entities/request/profile/update_tag_enrichment_request_entity.dart`
+    - `lib/data/models/request/profile/update_tag_enrichment_request.dart`
+    - `lib/domain/usecases/profile/update_tag_enrichment_use_case.dart`
+  - updated:
+    - `lib/data/graphql_root_keys/graphql_root_keys.dart`
+    - `lib/data/graphql_documents/profile_document.dart`
+    - `lib/data/datasources/profile/profile_remote_datasource.dart`
+    - `lib/domain/repositories/profile_repository.dart`
+    - `lib/data/repositories/profile/profile_repository_impl.dart`
+  - `EditProfileBusinessEditorPage` now accepts `useTagEnrichmentUpdate`
+  - `profile_garage_page.dart` passes `useTagEnrichmentUpdate: true`
+  - `edit_profile_business_editor_cubit.dart` now switches save path:
+    - `profile_garage` flow -> `updateTagEnrichment`
+    - other flows -> existing `updateProfileFull`
+- Verification:
+  - GraphQL schema introspection on `dev` and `sit`
+  - runtime mutation validation on `dev` with a fake payload:
+    - result: `MISSING_TOKEN`
+  - `fvm dart run build_runner build -d --build-filter="lib/config/navigation/app_navigation.gr.dart" --build-filter="lib/injection_container.config.dart" --build-filter="lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.freezed.dart"`
+  - `dart format ...`
+  - `fvm flutter analyze lib/domain/entities/request/profile/update_tag_enrichment_request_entity.dart lib/data/models/request/profile/update_tag_enrichment_request.dart lib/domain/usecases/profile/update_tag_enrichment_use_case.dart lib/data/graphql_root_keys/graphql_root_keys.dart lib/data/graphql_documents/profile_document.dart lib/data/datasources/profile/profile_remote_datasource.dart lib/domain/repositories/profile_repository.dart lib/data/repositories/profile/profile_repository_impl.dart lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_page.dart lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.dart lib/presentation/ui/profile/profile_garage/profile_garage_page.dart lib/config/navigation/app_navigation.gr.dart lib/injection_container.config.dart`
+  - result: `No issues found!`
+- Confidence: high

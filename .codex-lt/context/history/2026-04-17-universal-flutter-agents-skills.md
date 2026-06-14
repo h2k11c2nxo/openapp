@@ -1,0 +1,35 @@
+# Universal Flutter Agents And Skills
+
+- Time: 2026-04-17 08:42:30 +07
+- Trigger: User requested updating agents and skills so they can be reused across Flutter projects with any architecture.
+- Change type: agent / skill patch
+- Files touched:
+  - `.codex/agents/analyst.md`
+  - `.codex/agents/coder.md`
+  - `.codex/agents/reviewer.md`
+  - `.codex/agents/test-writer.md`
+  - `.codex/agents/tech-lead.md`
+  - `.codex/skills/architecture/flutter_architecture_adaptation.md`
+  - `.codex/skills/analysis/analyze_code.md`
+  - `.codex/skills/analysis/figma_analysis.md`
+  - `.codex/skills/architecture/bootstrap_flavors.md`
+  - `.codex/skills/architecture/clean_architecture.md`
+  - `.codex/skills/architecture/codebase_bootstrap.md`
+  - `.codex/skills/architecture/graphql_pattern.md`
+  - `.codex/skills/architecture/routing_di_codegen.md`
+  - `.codex/skills/architecture/state_flow_patterns.md`
+  - `.codex/skills/architecture/tech_lead_decision.md`
+  - `.codex/skills/implementation/app_validation_patterns.md`
+  - `.codex/skills/implementation/localization.md`
+  - `.codex/skills/implementation/reusability_widget_skill.md`
+  - `.codex/skills/implementation/write_code.md`
+  - `.codex/skills/quality/review_checklist.md`
+  - `.codex/skills/quality/testing_strategy.md`
+  - `.codex/skills/quality/validator.md`
+- Summary:
+  - Added `flutter_architecture_adaptation.md` as the universal first-pass skill for detecting and adapting to Flutter architecture.
+  - Updated primary agents to read architecture adaptation before applying implementation, review, test, or tech-lead guidance.
+  - Generalized core skills so they follow project conventions across Clean Architecture, feature-first, MVVM, Bloc/Cubit, Riverpod, Provider, GetX, package-first, monorepo, or local-state projects.
+  - Kept repo-specific examples only as examples, not defaults.
+- Reason: Previous guidance overfit this repository's `BasePage/BaseCubit/presentation-domain-data` stack and could incorrectly steer agents in other Flutter projects.
+- Expected effect: Future agents should detect architecture first, then implement/review/test according to the target project's actual conventions.

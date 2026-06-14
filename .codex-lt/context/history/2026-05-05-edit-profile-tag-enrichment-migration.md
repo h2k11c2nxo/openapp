@@ -1,0 +1,23 @@
+# Edit Profile Tag Enrichment Migration
+
+- Time: 2026-05-05 09:36:00 +0700
+- Problem: `edit_profile` vẫn giữ `EditProfileBusinessEntity` làm source of truth cho tab lĩnh vực hoạt động, trong khi `my_profile` đã chuyển sang `TagEnrichmentEntity`. Điều này tạo duplicate model, lệch logic hiển thị enrichment, và làm flow editor/save phải map qua lại giữa hai shape dữ liệu.
+- Decision: chuyển toàn bộ flow `edit_profile` business list/editor/result sang `TagEnrichmentEntity`, nhưng giữ mapper save riêng để convert sang `UpdateEnrichmentInputEntity` trước khi gọi `updateProfileFull`.
+- Why: cách này xóa duplicate source of truth ở presentation flow, đồng bộ logic hiển thị với `my_profile`, và giữ contract backend ổn định.
+- Scope:
+  - `lib/domain/entities/response/profile/tag_enrichment_entity.dart`
+  - `lib/presentation/ui/profile/edit_profile/**`
+  - `lib/presentation/ui/profile/my_profile/my_profile_page.dart`
+  - `lib/presentation/ui/profile/my_profile/my_profile_cubit.dart`
+  - generated route/freezed surface qua `build_runner`
+- Key controls:
+  - thêm `draftId` + `businessKey` vào `TagEnrichmentEntity` để draft local vẫn có identity ổn định cho edit/delete/swipe, không phụ thuộc `tagId`
+  - `edit_profile` save path upload ảnh local trước, rồi map từ `TagEnrichmentEntity` sang `UpdateEnrichmentInputEntity`
+  - giữ `edit_profile_business_entity.dart` chỉ như nơi chứa support types đang còn dùng (`EditProfileBusinessFilterItem`, `EditProfileBusinessOperatingDayDraft`)
+- Verify:
+  - `dart format` trên các file đã chạm
+  - `fvm dart run build_runner build -d --build-filter="lib/config/navigation/app_navigation.gr.dart" --build-filter="lib/presentation/ui/profile/edit_profile/edit_profile_cubit.freezed.dart" --build-filter="lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.freezed.dart"`
+  - `fvm flutter analyze lib/domain/entities/response/profile/tag_enrichment_entity.dart lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart lib/presentation/ui/profile/edit_profile/edit_profile_page.dart lib/presentation/ui/profile/edit_profile/edit_profile_state.dart lib/presentation/ui/profile/edit_profile/widgets/edit_profile_business_tab_widget.dart lib/presentation/ui/profile/edit_profile/widgets/sections/edit_profile_business_tab_section.dart lib/presentation/ui/profile/edit_profile/business/widgets/edit_profile_business_card_widget.dart lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_page.dart lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.dart lib/presentation/ui/profile/edit_profile/business/helpers/edit_profile_business_request_mapper.dart lib/presentation/ui/profile/my_profile/my_profile_page.dart lib/presentation/ui/profile/my_profile/my_profile_cubit.dart lib/config/navigation/app_navigation.gr.dart`
+- Residual risk:
+  - sau `updateProfileFull`, draft local mới thêm vẫn chưa có `tagId` cho đến lần refresh đầy đủ từ backend; behavior này đã được kiểm soát bằng `draftId`, nhưng chưa phải sync tuyệt đối với server-created tag identity ngay tại chỗ
+- Confidence: high

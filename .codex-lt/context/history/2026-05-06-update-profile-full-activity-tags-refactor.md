@@ -1,0 +1,26 @@
+# Update Profile Full Activity Tags Refactor
+
+- Time: 2026-05-06 09:39:00 +0700
+- Task: remove top-level `enrichments` usage in app code and switch `updateProfileFull` payload construction to top-level `activityTags`.
+- Change:
+  - updated `lib/domain/entities/request/profile/update_profile_full_request_entity.dart`
+    - replaced `enrichments` with `activityTags`
+    - added `UpdateProfileActivityTagInputEntity`
+  - updated `lib/data/models/request/profile/update_profile_full_request.dart`
+    - replaced top-level request field `enrichments` with `activityTags`
+    - added `UpdateProfileActivityTagInputRequest`
+    - removed compatibility grouping logic from serializer because callers now provide `activityTags` directly
+  - updated `lib/presentation/ui/profile/edit_profile/business/helpers/edit_profile_business_request_mapper.dart`
+    - replaced `enrichmentsFromBusinesses(...)` with `activityTagsFromBusinesses(...)`
+    - added `activityTagInputFromTagEnrichment(...)`
+  - updated callers in:
+    - `lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart`
+    - `lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.dart`
+- Rationale:
+  - the backend contract no longer accepts top-level `enrichments` in `UpdateProfileFullInput`
+  - keeping `enrichments` as the app-level source of truth would preserve outdated semantics and invite future confusion/regression
+- Verification:
+  - `dart format lib/domain/entities/request/profile/update_profile_full_request_entity.dart lib/data/models/request/profile/update_profile_full_request.dart lib/presentation/ui/profile/edit_profile/business/helpers/edit_profile_business_request_mapper.dart lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.dart`
+  - `fvm flutter analyze lib/domain/entities/request/profile/update_profile_full_request_entity.dart lib/data/models/request/profile/update_profile_full_request.dart lib/presentation/ui/profile/edit_profile/business/helpers/edit_profile_business_request_mapper.dart lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.dart lib/data/datasources/profile/profile_remote_datasource.dart lib/data/graphql_documents/profile_document.dart lib/domain/usecases/profile/update_profile_full_use_case.dart lib/data/repositories/profile/profile_repository_impl.dart`
+  - result: `No issues found!`
+- Confidence: high

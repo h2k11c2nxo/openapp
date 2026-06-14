@@ -1,0 +1,21 @@
+# Edit Profile Business Card Alignment
+
+- Time: 2026-04-29 00:26:18 +0700
+- Trigger: User asked to make the business display in `edit_profile` activity section look the same as `my_profile`.
+- Change type: implementation / context
+- Files touched:
+  - `.codex-lt/context/shared/agent_activity_status.md`
+  - `.codex-lt/context/history/2026-04-29-edit-profile-business-card-alignment.md`
+  - `lib/presentation/ui/profile/widgets/profile_business_card_view.dart`
+  - `lib/presentation/ui/profile/my_profile/widgets/my_profile_shop_item_widget.dart`
+  - `lib/presentation/ui/profile/edit_profile/business/widgets/edit_profile_business_card_widget.dart`
+- Summary:
+  - Extracted the shared business-card presentation into `ProfileBusinessCardView`.
+  - Switched `my_profile` to render through the shared card view without changing its data mapping.
+  - Switched `edit_profile` to render the same shared card view inside the existing swipe/delete wrapper, preserving edit behavior while aligning the visuals with `my_profile`.
+- Reason:
+  - `my_profile` and `edit_profile` had two nearly identical card UIs with different implementations, which made the activity section diverge visually over time.
+- Expected effect:
+  - Business cards in `edit_profile` now look the same as `my_profile`, while `edit_profile` still supports swipe-to-delete and local image preview paths.
+- Verification:
+  - `fvm flutter analyze lib/presentation/ui/profile/widgets/profile_business_card_view.dart lib/presentation/ui/profile/my_profile/widgets/my_profile_shop_item_widget.dart lib/presentation/ui/profile/edit_profile/business/widgets/edit_profile_business_card_widget.dart lib/presentation/ui/profile/edit_profile/widgets/edit_profile_business_tab_widget.dart` passed with no issues.

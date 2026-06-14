@@ -1,0 +1,28 @@
+# Edit Profile Business Tab Data Alignment
+
+- Time: 2026-04-29 00:47:22 +0700
+- Trigger: User asked to make the activity/business area in `edit_profile` use the same data logic as `my_profile`.
+- Change type: implementation / context
+- Files touched:
+  - `.codex-lt/context/shared/agent_activity_status.md`
+  - `.codex-lt/context/history/2026-04-29-edit-profile-business-tab-data-alignment.md`
+  - `lib/presentation/ui/profile/edit_profile/edit_profile_state.dart`
+  - `lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart`
+  - `lib/presentation/ui/profile/edit_profile/edit_profile_page.dart`
+  - `lib/presentation/ui/profile/edit_profile/edit_profile_cubit.freezed.dart`
+- Summary:
+  - Added `activityTabs` to `EditProfileState` as the UI source of truth for business filter chips.
+  - Initialized `activityTabs` from `getProfileTags`, while keeping `businessActivityOptions` as the taxonomy master list for the editor flow.
+  - Changed all-tab hydration in `edit_profile` to map directly from `getEnrichments`.
+  - Changed activity-specific tab hydration in `edit_profile` to resolve each tag through `getTagEnrichment(tagId)` instead of batch enrichment matching.
+  - Switched filter-chip rendering and filter validation to use `activityTabs` instead of the taxonomy master list.
+- Reason:
+  - `edit_profile` was previously mixing taxonomy master data and batch enrichment data in a way that diverged from `my_profile`, causing the tab/filter source of truth to differ across the two profile screens.
+- Expected effect:
+  - `edit_profile` now follows the same business-tab contract as `my_profile`:
+    - filter tabs from `getProfileTags`
+    - `Tất cả` from `getEnrichments`
+    - activity tabs from `getTagEnrichment`
+- Verification:
+  - `fvm dart run build_runner build -d --build-filter="lib/presentation/ui/profile/edit_profile/edit_profile_cubit.freezed.dart"` completed successfully.
+  - `fvm flutter analyze lib/presentation/ui/profile/edit_profile/edit_profile_state.dart lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart lib/presentation/ui/profile/edit_profile/edit_profile_page.dart lib/presentation/ui/profile/edit_profile/widgets/edit_profile_business_tab_widget.dart lib/presentation/ui/profile/edit_profile/business/helpers/edit_profile_business_request_mapper.dart` passed with no issues.

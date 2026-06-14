@@ -1,0 +1,22 @@
+# Get Tag Enrichment Enrichment Shape Update
+
+- Time: 2026-05-06 12:14:00 +0700
+- Task: update the repo for the live `Enrichment` shape change used by `getTagEnrichment`, `getEnrichments`, and `updateTagEnrichment`.
+- Root cause:
+  - the earlier contract check only validated the rootfield signature of `getTagEnrichment`
+  - live schema on `dev` and `sit` still kept the same rootfield and args, but nested type `Enrichment` had added:
+    - `id`
+    - `userActivityTagId`
+- Change:
+  - updated `lib/data/graphql_documents/profile_document.dart`
+  - `getTagEnrichment`, `getEnrichments`, and `updateTagEnrichment` selections now request `id` and `userActivityTagId`
+  - updated `lib/data/models/response/profile/tag_enrichment_response.dart`
+  - updated `lib/domain/entities/response/profile/tag_enrichment_entity.dart`
+  - added the new fields to model/entity mapping and let `businessKey` prefer `id` when `tagId` is absent
+- Verification:
+  - schema introspection on `dev` and `sit` for `Enrichment`
+  - `fvm dart run build_runner build -d --build-filter="lib/data/models/response/profile/tag_enrichment_response.g.dart"`
+  - `dart format lib/data/graphql_documents/profile_document.dart lib/data/models/response/profile/tag_enrichment_response.dart lib/domain/entities/response/profile/tag_enrichment_entity.dart`
+  - `fvm flutter analyze lib/data/graphql_documents/profile_document.dart lib/data/models/response/profile/tag_enrichment_response.dart lib/domain/entities/response/profile/tag_enrichment_entity.dart lib/data/datasources/profile/profile_remote_datasource.dart lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart lib/presentation/ui/profile/my_profile/my_profile_cubit.dart lib/presentation/ui/profile/profile_garage/profile_garage_cubit.dart`
+  - result: `No issues found!`
+- Confidence: high

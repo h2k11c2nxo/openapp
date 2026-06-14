@@ -1,0 +1,25 @@
+# Update Profile Full Input Contract Check
+
+- Time: 2026-05-06 09:32:00 +0700
+- Task: introspect the live `UpdateProfileFullInput` schema and update request payload mapping after a user report that the input contract had changed.
+- Evidence:
+  - introspection against both `dev` and `sit` confirms `UpdateProfileFullInput` now contains:
+    - `userId: String!`
+    - `profile: UpdateProfileInput`
+    - `activityTags: [SaveProfileActivityTagInput]`
+  - `UpdateProfileFullInput` no longer exposes top-level `enrichments`
+  - `SaveProfileActivityTagInput` contains:
+    - `taxonomyCode: String!`
+    - `sortOrder: Int`
+    - `enrichment: SaveProfileEnrichmentInput`
+    - `enrichments: [SaveProfileEnrichmentInput]`
+  - validating the mutation with an `activityTags` payload on both `dev` and `sit` returns `MISSING_TOKEN`, not `GRAPHQL_VALIDATION_FAILED`
+- Code impact:
+  - updated `lib/data/models/request/profile/update_profile_full_request.dart`
+  - kept `UpdateProfileFullRequestEntity.enrichments` unchanged in domain/presentation to avoid broad blast radius
+  - changed JSON serialization so the request now emits `activityTags` grouped by `taxonomyCode`, each with `sortOrder` and `enrichments`
+- Verification:
+  - `dart format lib/data/models/request/profile/update_profile_full_request.dart`
+  - `fvm flutter analyze lib/data/models/request/profile/update_profile_full_request.dart lib/data/graphql_documents/profile_document.dart lib/data/datasources/profile/profile_remote_datasource.dart lib/domain/usecases/profile/update_profile_full_use_case.dart lib/data/repositories/profile/profile_repository_impl.dart lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart lib/presentation/ui/profile/edit_profile/business/edit_profile_business_editor_cubit.dart`
+  - result: `No issues found!`
+- Confidence: high

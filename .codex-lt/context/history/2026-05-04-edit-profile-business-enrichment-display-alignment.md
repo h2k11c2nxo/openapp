@@ -1,0 +1,22 @@
+# Edit Profile Business Enrichment Display Alignment
+
+- Time: 2026-05-04 17:42:06 +0700
+- Trigger: User asked to make the `edit_profile` business tab use the same enrichment display logic as `my_profile`.
+- Change type: implementation / context
+- Files touched:
+  - `.codex-lt/context/shared/agent_activity_status.md`
+  - `.codex-lt/context/history/2026-05-04-edit-profile-business-enrichment-display-alignment.md`
+  - `lib/presentation/ui/profile/widgets/profile_business_card_display_helper.dart`
+  - `lib/presentation/ui/profile/my_profile/widgets/my_profile_shop_item_widget.dart`
+  - `lib/presentation/ui/profile/edit_profile/business/widgets/edit_profile_business_card_widget.dart`
+- Summary:
+  - Extracted shared card display resolution for profile businesses from `TagEnrichmentEntity`.
+  - Switched `my_profile` card rendering to use the shared helper.
+  - Adapted `edit_profile` business cards to build a lightweight enrichment-shaped display model from the editable business entity and render through the same helper logic.
+- Reason:
+  - `my_profile` and `edit_profile` were computing business card display values separately, which risked drifting behavior for fallback title, phone, address, and image rendering.
+- Expected effect:
+  - The `edit_profile` business tab now shows business cards with the same enrichment-driven display rules as `my_profile`, while keeping the existing swipe/edit/delete/save flow intact.
+- Verification:
+  - `dart format lib/presentation/ui/profile/widgets/profile_business_card_display_helper.dart lib/presentation/ui/profile/my_profile/widgets/my_profile_shop_item_widget.dart lib/presentation/ui/profile/edit_profile/business/widgets/edit_profile_business_card_widget.dart` completed successfully.
+  - `fvm flutter analyze lib/presentation/ui/profile/widgets/profile_business_card_display_helper.dart lib/presentation/ui/profile/my_profile/widgets/my_profile_shop_item_widget.dart lib/presentation/ui/profile/edit_profile/business/widgets/edit_profile_business_card_widget.dart lib/presentation/ui/profile/edit_profile/widgets/edit_profile_business_tab_widget.dart lib/presentation/ui/profile/edit_profile/edit_profile_page.dart` passed with no issues.

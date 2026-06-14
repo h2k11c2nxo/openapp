@@ -1,0 +1,24 @@
+# Edit Profile Single Load Tab Cache
+
+- Time: 2026-05-06 10:22:00 +0700
+- Task: preload edit-profile business enrichment data once and stop refetching when switching tabs.
+- Change:
+  - updated `lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart`
+  - added `_fetchBusinessesForAllTabs(...)`
+    - fetches active profile tags once
+    - loads all-tab businesses from `getEnrichments`
+    - loads per-tag businesses from `getTagEnrichment`
+    - merges both sources by `businessKey`, preferring the per-tag enrichment version
+  - `initData()` now seeds `businesses` from `_fetchBusinessesForAllTabs(...)`
+  - `addActivities()` refreshes with `_fetchBusinessesForAllTabs(...)`
+  - `updateBusinessFilter()` now only updates the selected filter and swipe state; it no longer calls API
+  - removed old unused refetch/sync helpers after the local-filter model replaced them
+- Result:
+  - enrichment data for edit-profile tabs is loaded once per screen load/refresh
+  - switching tabs no longer triggers GraphQL requests
+  - tab content is derived by local filtering from cached `state.businesses`
+- Verification:
+  - `dart format lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart`
+  - `fvm flutter analyze lib/presentation/ui/profile/edit_profile/edit_profile_cubit.dart lib/presentation/ui/profile/edit_profile/edit_profile_page.dart lib/presentation/ui/profile/edit_profile/edit_profile_state.dart lib/presentation/ui/profile/edit_profile/widgets/edit_profile_business_tab_widget.dart`
+  - result: `No issues found!`
+- Confidence: high

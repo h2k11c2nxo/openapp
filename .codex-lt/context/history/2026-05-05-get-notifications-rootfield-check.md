@@ -1,0 +1,21 @@
+# Get Notifications RootField Check
+
+- Time: 2026-05-05 11:02:00 +0700
+- Task: verify the live GraphQL contract for `getNotifications` and update the project only if the schema changed.
+- Evidence:
+  - introspection against `dev` and `sit` confirms query field `getNotifications(input: GetNotificationsInput)`
+  - return type is union `GetNotificationsResponse`
+  - success type is `GetNotificationsOutput`
+  - `GetNotificationsOutput.data` is `NotificationListData`
+  - `NotificationListData.content` is `List<NotificationListItemData>`
+  - `NotificationListData.pageInfo` is `NotificationPageInfo`
+  - `NotificationListItemData` fields match the repo model: `id`, `messageId`, `type`, `channel`, `title`, `body`, `data`, `status`, `isRead`, `isSeen`, `sentAt`
+  - runtime validation using the current repo document on both `dev` and `sit` returns a valid `ErrorResponse` (`UNAUTHORIZED: Token not found`) instead of a GraphQL validation error, so the document shape is accepted by the server
+- Code impact:
+  - no code patch needed
+  - current implementation remains valid:
+    - `lib/data/graphql_documents/notifications_document.dart`
+    - `lib/data/datasources/notifications/notifications_remote_datasource.dart`
+    - `lib/data/models/response/notifications/notification_response.dart`
+    - `lib/data/graphql_root_keys/graphql_root_keys.dart`
+- Confidence: high
